@@ -6,7 +6,8 @@ namespace MakiUniformManager
         {
             InitializeComponent();
 
-            dgvDipendenti.DataSource = Database.GetDipendenti(); //datasource è la tabella da usa
+            //dgvDipendenti.DataSource = Database.GetDipendenti(); //datasource è la tabella da usa
+            CaricaDipendenti();
         }
 
         private void btnNuovoDipendente_Click(object sender, EventArgs e) //che suz quando clicco il +
