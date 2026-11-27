@@ -10,6 +10,7 @@ internal static class Database
     public static string FilePath =>
         Path.Combine(Folder, "divise.db"); //qui è dove si trova il nostro DataBase
 
+
     public static void Initialize()
     {
         Directory.CreateDirectory(Folder); //crea la cartella
@@ -34,6 +35,7 @@ internal static class Database
         command.ExecuteNonQuery(); //a quanto pare esegue il comando NON Query?
     }
 
+
     public static DataTable GetDipendenti()
     {
         using var connection =
@@ -57,6 +59,7 @@ internal static class Database
         return table; //restituisce quella tabella
     }
 
+
     public static void AddDipendente(string nome, string cognome)
     {
         using var connection = new SqliteConnection($"Data Source ={FilePath}");
@@ -78,4 +81,3 @@ internal static class Database
         command.ExecuteNonQuery();
     }
 }
-

@@ -50,13 +50,13 @@
             // 
             // cmbDipendenti
             // 
+            cmbDipendenti.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDipendenti.FormattingEnabled = true;
             cmbDipendenti.Location = new Point(12, 405);
             cmbDipendenti.Name = "cmbDipendenti";
             cmbDipendenti.RightToLeft = RightToLeft.No;
             cmbDipendenti.Size = new Size(718, 33);
             cmbDipendenti.TabIndex = 1;
-            cmbDipendenti.Text = "-";
             // 
             // btnNuovoDipendente
             // 
