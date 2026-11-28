@@ -20,11 +20,48 @@ namespace MakiUniformManager
             }
         }
 
-        public void CaricaDipendenti()
+
+        private void btnEliminaDipendente_Click(object sender, EventArgs e)
+        {
+            if (dgvDipendenti.SelectedRows.Count != 1)
+            {
+                MessageBox.Show("Seleziona UN dipendente!");
+                return;
+            }
+
+            var riga = dgvDipendenti.SelectedRows[0];
+
+            long id = Convert.ToInt64(riga.Cells["Id"].Value);
+
+            string nome = riga.Cells["Nome"].Value!.ToString()!;
+            string cognome = riga.Cells["Cognome"].Value!.ToString()!;
+
+            var risposta = MessageBox.Show(
+                $"Vuoi eliminare {nome} {cognome} (ID: {id})?",
+                "Conferma eliminazione",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2
+            );
+
+            if (risposta == DialogResult.No)
+                return;
+
+            if (Database.DelDipendente(id))
+            {
+                CaricaDipendenti();
+            }
+            else
+            {
+                MessageBox.Show("Dipendente non trovato.");
+            }
+        }
+
+        private void CaricaDipendenti()
         {
 
-            var dipendenti = Database.GetDipendenti(); //vedi sotto
-            dgvDipendenti.DataSource = dipendenti; //praticamente è un AddDipendenti();
+            var dipendenti = Database.GetDipendenti();
+            dgvDipendenti.DataSource = dipendenti;
 
             var opzioni = dipendenti.Copy(); //qui facciamo una copia, da poter manipolare tranquillamente, senza rischiare
 

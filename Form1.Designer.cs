@@ -31,6 +31,7 @@
             dgvDipendenti = new DataGridView();
             cmbDipendenti = new ComboBox();
             btnNuovoDipendente = new Button();
+            btnEliminaDipendente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvDipendenti).BeginInit();
             SuspendLayout();
             // 
@@ -41,6 +42,7 @@
             dgvDipendenti.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDipendenti.ColumnHeadersHeight = 34;
             dgvDipendenti.Location = new Point(12, 12);
+            dgvDipendenti.MultiSelect = false;
             dgvDipendenti.Name = "dgvDipendenti";
             dgvDipendenti.ReadOnly = true;
             dgvDipendenti.RowHeadersWidth = 62;
@@ -51,15 +53,15 @@
             // cmbDipendenti
             // 
             cmbDipendenti.FormattingEnabled = true;
-            cmbDipendenti.Location = new Point(12, 405);
+            cmbDipendenti.Location = new Point(12, 399);
             cmbDipendenti.Name = "cmbDipendenti";
             cmbDipendenti.RightToLeft = RightToLeft.No;
-            cmbDipendenti.Size = new Size(718, 33);
+            cmbDipendenti.Size = new Size(660, 33);
             cmbDipendenti.TabIndex = 1;
             // 
             // btnNuovoDipendente
             // 
-            btnNuovoDipendente.Location = new Point(736, 405);
+            btnNuovoDipendente.Location = new Point(678, 399);
             btnNuovoDipendente.Name = "btnNuovoDipendente";
             btnNuovoDipendente.Size = new Size(52, 34);
             btnNuovoDipendente.TabIndex = 2;
@@ -67,11 +69,22 @@
             btnNuovoDipendente.UseVisualStyleBackColor = true;
             btnNuovoDipendente.Click += btnNuovoDipendente_Click;
             // 
+            // btnEliminaDipendente
+            // 
+            btnEliminaDipendente.Location = new Point(736, 399);
+            btnEliminaDipendente.Name = "btnEliminaDipendente";
+            btnEliminaDipendente.Size = new Size(52, 34);
+            btnEliminaDipendente.TabIndex = 3;
+            btnEliminaDipendente.Text = "-";
+            btnEliminaDipendente.UseVisualStyleBackColor = true;
+            btnEliminaDipendente.Click += btnEliminaDipendente_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnEliminaDipendente);
             Controls.Add(btnNuovoDipendente);
             Controls.Add(cmbDipendenti);
             Controls.Add(dgvDipendenti);
@@ -86,5 +99,6 @@
         private DataGridView dgvDipendenti;
         private ComboBox cmbDipendenti;
         private Button btnNuovoDipendente;
+        private Button btnEliminaDipendente;
     }
 }

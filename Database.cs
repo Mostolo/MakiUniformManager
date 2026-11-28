@@ -81,6 +81,54 @@ internal static class Database
         command.ExecuteNonQuery();
     }
 
+    public static bool DelDipendente(long id)
+    {
+        using var connection = new SqliteConnection($"Data Source={FilePath}");
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+
+        command.CommandText = """
+            DELETE FROM Dipendenti
+            WHERE Id = $id;
+            """;
+
+        command.Parameters.AddWithValue("$id", id);
+
+        int righeEliminate = command.ExecuteNonQuery();
+
+        return righeEliminate == 1;
+
+    }
+
+    public static bool UpdDipendent(long id, string nome, string cognome)
+    {
+        using var connection = new SqliteConnection($"Data Source={FilePath}");
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+
+        command.CommandText = """
+            UPDATE Dipendenti
+            SET Nome = $nome,
+                Cognome = $cognome
+            WHERE Id = $id;
+            """;
+
+        command.Parameters.AddWithValue("$id", id);
+        command.Parameters.AddWithValue("$nome", nome);
+        command.Parameters.AddWithValue("$cognome", cognome);
+
+        int righeModificate = command.ExecuteNonQuery();
+
+        return righeModificate == 1;
+    }
+
+
+
+
     public static bool DipendenteEsiste(string nome, string cognome)
     {
         using var connection = new SqliteConnection($"Data Source={FilePath}");
