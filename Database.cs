@@ -100,7 +100,7 @@ internal static class Database
         command.Parameters.AddWithValue("$nome", nome);
         command.Parameters.AddWithValue("$cognome", cognome);
 
-        long quanti = Convert.ToInt64(command.ExecuteScalar()); 
+        long quanti = Convert.ToInt64(command.ExecuteScalar()); //executeScalar restituisce object, noi vogliamo un numero
 
         return quanti > 0;
     }
