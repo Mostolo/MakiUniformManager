@@ -80,4 +80,28 @@ internal static class Database
 
         command.ExecuteNonQuery();
     }
+
+    public static bool DipendenteEsiste(string nome, string cognome)
+    {
+        using var connection = new SqliteConnection($"Data Source={FilePath}");
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+
+        //NOCASE rende non Keysensitive
+        command.CommandText = """
+        SELECT COUNT(*)
+        FROM Dipendenti
+        WHERE Nome = $nome COLLATE NOCASE
+        AND Cognome = $cognome COLLATE NOCASE;
+        """;
+
+        command.Parameters.AddWithValue("$nome", nome);
+        command.Parameters.AddWithValue("$cognome", cognome);
+
+        long quanti = Convert.ToInt64(command.ExecuteScalar()); 
+
+        return quanti > 0;
+    }
 }
