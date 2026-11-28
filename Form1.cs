@@ -28,7 +28,7 @@ namespace MakiUniformManager
 
             var opzioni = dipendenti.Copy(); //qui facciamo una copia, da poter manipolare tranquillamente, senza rischiare
 
-            opzioni.Columns.Add("NomeCompleto", typeof(string), "Cognome + ' ' + Nome");
+            opzioni.Columns.Add("NomeCompleto", typeof(string), "Nome + ' ' + Cognome");
 
             cmbDipendenti.DisplayMember = "NomeCompleto"; //cosa vediamo nella combo box
             cmbDipendenti.ValueMember = "Id"; //valore dell'opzione
