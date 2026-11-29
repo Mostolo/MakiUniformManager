@@ -32,6 +32,7 @@
             cmbDipendenti = new ComboBox();
             btnNuovoDipendente = new Button();
             btnEliminaDipendente = new Button();
+            btnModificaDipendente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvDipendenti).BeginInit();
             SuspendLayout();
             // 
@@ -53,15 +54,15 @@
             // cmbDipendenti
             // 
             cmbDipendenti.FormattingEnabled = true;
-            cmbDipendenti.Location = new Point(12, 399);
+            cmbDipendenti.Location = new Point(12, 400);
             cmbDipendenti.Name = "cmbDipendenti";
             cmbDipendenti.RightToLeft = RightToLeft.No;
-            cmbDipendenti.Size = new Size(660, 33);
+            cmbDipendenti.Size = new Size(602, 33);
             cmbDipendenti.TabIndex = 1;
             // 
             // btnNuovoDipendente
             // 
-            btnNuovoDipendente.Location = new Point(678, 399);
+            btnNuovoDipendente.Location = new Point(620, 399);
             btnNuovoDipendente.Name = "btnNuovoDipendente";
             btnNuovoDipendente.Size = new Size(52, 34);
             btnNuovoDipendente.TabIndex = 2;
@@ -79,16 +80,28 @@
             btnEliminaDipendente.UseVisualStyleBackColor = true;
             btnEliminaDipendente.Click += btnEliminaDipendente_Click;
             // 
+            // btnModificaDipendente
+            // 
+            btnModificaDipendente.Location = new Point(678, 400);
+            btnModificaDipendente.Name = "btnModificaDipendente";
+            btnModificaDipendente.Size = new Size(52, 34);
+            btnModificaDipendente.TabIndex = 4;
+            btnModificaDipendente.Text = "M";
+            btnModificaDipendente.UseVisualStyleBackColor = true;
+            btnModificaDipendente.Click += btnModificaDipendente_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnModificaDipendente);
             Controls.Add(btnEliminaDipendente);
             Controls.Add(btnNuovoDipendente);
             Controls.Add(cmbDipendenti);
             Controls.Add(dgvDipendenti);
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "MUM - Gestione dipendenti";
             ((System.ComponentModel.ISupportInitialize)dgvDipendenti).EndInit();
             ResumeLayout(false);
@@ -100,5 +113,6 @@
         private ComboBox cmbDipendenti;
         private Button btnNuovoDipendente;
         private Button btnEliminaDipendente;
+        private Button btnModificaDipendente;
     }
 }

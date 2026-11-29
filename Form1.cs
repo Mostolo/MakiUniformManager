@@ -6,7 +6,6 @@ namespace MakiUniformManager
         {
             InitializeComponent();
 
-            //dgvDipendenti.DataSource = Database.GetDipendenti(); //datasource è la tabella da usa
             CaricaDipendenti();
         }
 
@@ -20,6 +19,27 @@ namespace MakiUniformManager
             }
         }
 
+        private void btnModificaDipendente_Click(object sender, EventArgs e)
+        {
+            if (dgvDipendenti.SelectedRows.Count != 1)
+            {
+                MessageBox.Show("seleziona UN dipendente!");
+            }
+
+            var riga = dgvDipendenti.SelectedRows[0];
+
+            long id = Convert.ToInt64(riga.Cells["Id"].Value);
+
+            string nome = riga.Cells["Nome"].Value!.ToString()!;
+            string cognome = riga.Cells["Cognome"].Value!.ToString()!;
+
+            using var form = new FrmNuovoDipendente(id, nome, cognome);
+
+            if (form.ShowDialog(this) == DialogResult.OK) 
+            {                                             
+                CaricaDipendenti();
+            }
+        }
 
         private void btnEliminaDipendente_Click(object sender, EventArgs e)
         {
@@ -73,5 +93,6 @@ namespace MakiUniformManager
 
             cmbDipendenti.SelectedIndex = -1; //deve partire SENZA selezione
         }
+
     }
 }

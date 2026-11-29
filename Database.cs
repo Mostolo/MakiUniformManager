@@ -102,7 +102,7 @@ internal static class Database
 
     }
 
-    public static bool UpdDipendent(long id, string nome, string cognome)
+    public static bool UpdDipendente(long id, string nome, string cognome)
     {
         using var connection = new SqliteConnection($"Data Source={FilePath}");
 
@@ -125,8 +125,6 @@ internal static class Database
 
         return righeModificate == 1;
     }
-
-
 
 
     public static bool DipendenteEsiste(string nome, string cognome)

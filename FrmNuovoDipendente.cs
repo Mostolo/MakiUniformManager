@@ -10,9 +10,24 @@ namespace MakiUniformManager
 {
     public partial class FrmNuovoDipendente : Form
     {
+        private long idDipendente;
+        private int mode;
         public FrmNuovoDipendente()
         {
             InitializeComponent();
+            mode = 1;
+        }
+
+        public FrmNuovoDipendente(long id, string nome, string cognome) : this()
+        {
+            idDipendente = id;
+
+            txtNome.Text = nome;
+            txtCognome.Text = cognome;
+
+            Text = "MUM - Aggiorna anagrafica di...";
+            btnSalva.Text = "Aggiorna";
+            mode = 2;
         }
 
         private void btnSalva_Click(object sender, EventArgs e)
@@ -26,23 +41,32 @@ namespace MakiUniformManager
                 return;
             }
 
-            if (Database.DipendenteEsiste(nome, cognome)) //check degli omonimi
+            if (mode == 1)
             {
-                var risposta = MessageBox.Show(
-                    "Esiste già un dipendente con questo nome e cognome.\n" +
-                    "Vuoi inserirlo comunque?",
-                    "Possibile duplicato",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning
-                );
-
-                if (risposta == DialogResult.No)
+                if (Database.DipendenteEsiste(nome, cognome)) //check degli omonimi
                 {
-                    return;
+                    var risposta = MessageBox.Show(
+                        "Esiste già un dipendente con questo nome e cognome.\n" +
+                        "Vuoi inserirlo comunque?",
+                        "Possibile CLONE?!?",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning
+                    );
+
+                    if (risposta == DialogResult.No)
+                    {
+                        return;
+                    }
                 }
+
+                Database.AddDipendente(nome, cognome);
+
             }
 
-            Database.AddDipendente(nome, cognome);
+            if (mode == 2)
+            {
+                Database.UpdDipendente(idDipendente, nome, cognome);
+            }
 
             DialogResult = DialogResult.OK;
         }
