@@ -152,6 +152,5 @@ internal static class Database
         command.Parameters.AddWithValue("$ignoraId", (object?)idDaIgnorare ?? DBNull.Value);
 
         return Convert.ToInt64(command.ExecuteScalar()) > 0; //executeScalar restituisce object, noi vogliamo un numero
-        ;
     }
 }
