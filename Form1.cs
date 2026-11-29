@@ -33,8 +33,9 @@ namespace MakiUniformManager
 
             string nome = riga.Cells["Nome"].Value!.ToString()!;
             string cognome = riga.Cells["Cognome"].Value!.ToString()!;
+            bool attivo = Convert.ToInt64(riga.Cells["Attivo"].Value) == 1;
 
-            using var form = new FrmNuovoDipendente(id, nome, cognome);
+            using var form = new FrmNuovoDipendente(id, nome, cognome, attivo);
 
             if (form.ShowDialog(this) == DialogResult.OK) 
             {                                             

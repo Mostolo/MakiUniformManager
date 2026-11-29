@@ -12,18 +12,21 @@ namespace MakiUniformManager
     {
         private long idDipendente;
         private int mode;
+
+
         public FrmNuovoDipendente()
         {
             InitializeComponent();
             mode = 1;
         }
 
-        public FrmNuovoDipendente(long id, string nome, string cognome) : this()
+        public FrmNuovoDipendente(long id, string nome, string cognome, bool attivo) : this()
         {
             idDipendente = id;
 
             txtNome.Text = nome;
             txtCognome.Text = cognome;
+            chkAttivo.Checked = attivo;
 
             Text = "MUM - Aggiorna anagrafica di...";
             btnSalva.Text = "Aggiorna";
@@ -34,6 +37,7 @@ namespace MakiUniformManager
         {
             string nome = txtNome.Text.Trim();
             string cognome = txtCognome.Text.Trim();
+            bool attivo = chkAttivo.Checked;
 
             if (nome == "" ||  cognome == "") //check degli spazi vuoti
             {
@@ -59,13 +63,13 @@ namespace MakiUniformManager
                     }
                 }
 
-                Database.AddDipendente(nome, cognome);
+                Database.AddDipendente(nome, cognome, attivo);
 
             }
 
             if (mode == 2)
             {
-                bool aggiornato = Database.UpdDipendente(idDipendente, nome, cognome);
+                bool aggiornato = Database.UpdDipendente(idDipendente, nome, cognome, attivo);
                 
                 if (!aggiornato)
                 {

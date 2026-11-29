@@ -60,7 +60,7 @@ internal static class Database
     }
 
 
-    public static void AddDipendente(string nome, string cognome)
+    public static void AddDipendente(string nome, string cognome, bool attivo)
     {
         using var connection = new SqliteConnection($"Data Source ={FilePath}");
 
@@ -71,12 +71,13 @@ internal static class Database
         //qui sotto inserisco in Dipendenti (una pagina di Divise.db) con insert into (NonQuery)
         //di seguito $nome e $cognome sono parametri SQL, quindi segue altre regole
         command.CommandText = """
-            INSERT INTO Dipendenti (Nome, Cognome) 
-            VALUES ($nome, $cognome);
+            INSERT INTO Dipendenti (Nome, Cognome, Attivo) 
+            VALUES ($nome, $cognome, $attivo);
             """;
 
         command.Parameters.AddWithValue("$nome", nome);
         command.Parameters.AddWithValue("$cognome", cognome);
+        command.Parameters.AddWithValue("$attivo", attivo ? 1 : 0);
 
         command.ExecuteNonQuery();
     }
@@ -102,7 +103,7 @@ internal static class Database
 
     }
 
-    public static bool UpdDipendente(long id, string nome, string cognome)
+    public static bool UpdDipendente(long id, string nome, string cognome, bool attivo)
     {
         using var connection = new SqliteConnection($"Data Source={FilePath}");
 
@@ -113,13 +114,15 @@ internal static class Database
         command.CommandText = """
             UPDATE Dipendenti
             SET Nome = $nome,
-                Cognome = $cognome
+                Cognome = $cognome,
+                Attivo = $attivo
             WHERE Id = $id;
             """;
 
         command.Parameters.AddWithValue("$id", id);
         command.Parameters.AddWithValue("$nome", nome);
         command.Parameters.AddWithValue("$cognome", cognome);
+        command.Parameters.AddWithValue("$attivo", attivo ? 1 : 0);
 
         int righeModificate = command.ExecuteNonQuery();
 
