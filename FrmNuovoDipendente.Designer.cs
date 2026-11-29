@@ -33,6 +33,7 @@
             txtNome = new TextBox();
             txtCognome = new TextBox();
             btnSalva = new Button();
+            checkBox1 = new CheckBox();
             SuspendLayout();
             // 
             // lblNome
@@ -80,11 +81,24 @@
             btnSalva.UseVisualStyleBackColor = true;
             btnSalva.Click += btnSalva_Click;
             // 
+            // checkBox1
+            // 
+            checkBox1.AutoSize = true;
+            checkBox1.Checked = true;
+            checkBox1.CheckState = CheckState.Checked;
+            checkBox1.Location = new Point(12, 153);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(86, 29);
+            checkBox1.TabIndex = 5;
+            checkBox1.Text = "Attivo";
+            checkBox1.UseVisualStyleBackColor = true;
+            // 
             // FrmNuovoDipendente
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(487, 194);
+            Controls.Add(checkBox1);
             Controls.Add(btnSalva);
             Controls.Add(txtCognome);
             Controls.Add(txtNome);
@@ -105,5 +119,6 @@
         private TextBox txtNome;
         private TextBox txtCognome;
         private Button btnSalva;
+        private CheckBox checkBox1;
     }
 }

@@ -65,7 +65,13 @@ namespace MakiUniformManager
 
             if (mode == 2)
             {
-                Database.UpdDipendente(idDipendente, nome, cognome);
+                bool aggiornato = Database.UpdDipendente(idDipendente, nome, cognome);
+                
+                if (!aggiornato)
+                {
+                    MessageBox.Show("Impossibile aggiornare l'anagrafica", "Oh che hai sbagliato?");
+                    return;
+                }
             }
 
             DialogResult = DialogResult.OK;
