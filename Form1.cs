@@ -24,6 +24,7 @@ namespace MakiUniformManager
             if (dgvDipendenti.SelectedRows.Count != 1)
             {
                 MessageBox.Show("seleziona UN dipendente!");
+                return;
             }
 
             var riga = dgvDipendenti.SelectedRows[0];
@@ -92,6 +93,8 @@ namespace MakiUniformManager
             cmbDipendenti.DataSource = opzioni; //da dove prendiamo i dati
 
             cmbDipendenti.SelectedIndex = -1; //deve partire SENZA selezione
+
+            dgvDipendenti.ClearSelection();
         }
 
     }
