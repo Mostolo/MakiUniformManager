@@ -6,8 +6,23 @@ namespace MakiUniformManager
         {
             InitializeComponent();
 
+            KeyPreview = true;
+            KeyDown += Form1_KeyDown;
+
             CaricaDipendenti();
         }
+
+        private void Form1_KeyDown(object? sender, KeyEventArgs e) //serve per deselezionare
+        {
+            if (e.KeyCode == Keys.D && dgvDipendenti.ContainsFocus)
+            {
+                dgvDipendenti.ClearSelection();
+                dgvDipendenti.CurrentCell = null;
+
+                e.SuppressKeyPress = true;
+            }
+        }
+
 
         private void btnNuovoDipendente_Click(object sender, EventArgs e) //che suz quando clicco il +
         {
@@ -23,7 +38,7 @@ namespace MakiUniformManager
         {
             if (dgvDipendenti.SelectedRows.Count != 1)
             {
-                MessageBox.Show("seleziona UN dipendente!");
+                MessageBox.Show("seleziona ALMENO un dipendente!", "ma tu guarda che errori...");
                 return;
             }
 
@@ -47,7 +62,7 @@ namespace MakiUniformManager
         {
             if (dgvDipendenti.SelectedRows.Count != 1)
             {
-                MessageBox.Show("Seleziona UN dipendente!");
+                MessageBox.Show("seleziona ALMENO un dipendente!", "ma tu guarda che errori...");
                 return;
             }
 

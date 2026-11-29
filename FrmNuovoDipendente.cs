@@ -45,24 +45,26 @@ namespace MakiUniformManager
                 return;
             }
 
+            long? idDaIgnorare = mode == 2 ? idDipendente : null;
+
+            if (Database.DipendenteEsiste(nome, cognome, idDaIgnorare)) //check degli omonimi
+            {
+                var risposta = MessageBox.Show(
+                    "Esiste già un dipendente con questo nome e cognome.\n" +
+                    "Vuoi inserirlo comunque?",
+                    "Possibile CLONE?!?",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (risposta == DialogResult.No)
+                {
+                    return;
+                }
+            }
+
             if (mode == 1)
             {
-                if (Database.DipendenteEsiste(nome, cognome)) //check degli omonimi
-                {
-                    var risposta = MessageBox.Show(
-                        "Esiste già un dipendente con questo nome e cognome.\n" +
-                        "Vuoi inserirlo comunque?",
-                        "Possibile CLONE?!?",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Warning
-                    );
-
-                    if (risposta == DialogResult.No)
-                    {
-                        return;
-                    }
-                }
-
                 Database.AddDipendente(nome, cognome, attivo);
 
             }

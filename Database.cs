@@ -130,7 +130,7 @@ internal static class Database
     }
 
 
-    public static bool DipendenteEsiste(string nome, string cognome)
+    public static bool DipendenteEsiste(string nome, string cognome, long? idDaIgnorare = null)
     {
         using var connection = new SqliteConnection($"Data Source={FilePath}");
 
@@ -143,14 +143,15 @@ internal static class Database
         SELECT COUNT(*)
         FROM Dipendenti
         WHERE Nome = $nome COLLATE NOCASE
-        AND Cognome = $cognome COLLATE NOCASE;
+        AND Cognome = $cognome COLLATE NOCASE
+        AND ($ignoraId IS NULL OR Id <> $ignoraId);
         """;
 
         command.Parameters.AddWithValue("$nome", nome);
         command.Parameters.AddWithValue("$cognome", cognome);
+        command.Parameters.AddWithValue("$ignoraId", (object?)idDaIgnorare ?? DBNull.Value);
 
-        long quanti = Convert.ToInt64(command.ExecuteScalar()); //executeScalar restituisce object, noi vogliamo un numero
-
-        return quanti > 0;
+        return Convert.ToInt64(command.ExecuteScalar()) > 0; //executeScalar restituisce object, noi vogliamo un numero
+        ;
     }
 }
